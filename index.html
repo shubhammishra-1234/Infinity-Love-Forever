@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>∞ Infinity Love Forever – Fine Jewellery</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-maroon: #3D0F1E;
+            --luxury-gold: #C8A96B;
+            --soft-beige: #F5F1EC;
+            --warm-white: #FAF8F5;
+            --text-dark: #222222;
+            --light-border: #EAE4DD;
+            --muted-gray: #8B8B8B;
+            --header-height: 80px;
+            --shipping-bar-height: 32px;
+            --easing: cubic-bezier(0.25, 1, 0.5, 1);
+            --transition-speed: 0.4s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { font-family: 'Jost', sans-serif; color: var(--text-dark); background-color: var(--warm-white); line-height: 1.6; overflow-x: hidden; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--warm-white); }
+        ::-webkit-scrollbar-thumb { background: var(--luxury-gold); border-radius: 4px; }
+
+        /* ── SHIPPING BAR ── */
+        .shipping-bar {
+            min-height: var(--shipping-bar-height);
+            background-color: #000; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+            font-family: 'Jost', sans-serif; font-weight: 500;
+            z-index: 1001; position: relative; padding: 8px 16px; text-align: center;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            height: var(--header-height); background-color: var(--primary-maroon);
+            color: var(--luxury-gold);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 60px; position: sticky; top: 0; z-index: 1000;
+            transition: background-color var(--transition-speed) var(--easing), backdrop-filter var(--transition-speed);
+        }
+        .navbar.scrolled { background-color: rgba(61,15,30,0.92); backdrop-filter: blur(10px); }
+        .nav-left, .nav-right { display: flex; align-items: center; gap: 24px; width: 33%; }
+        .nav-right { justify-content: flex-end; }
+        .nav-center { width: 33%; text-align: center; }
+
+        /* LOGO */
+        .logo-wrap { cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
+        .logo-main {
+            font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700;
+            font-style: italic; color: #e2c98a; letter-spacing: 1px; line-height: 1; display: block;
+        }
+        .logo-infinity { color: var(--luxury-gold); }
+        .logo-sub {
+            font-family: 'Jost', sans-serif; font-size: 9px; letter-spacing: 4px;
+            text-transform: uppercase; color: rgba(255,255,255,0.5); display: block; margin-top: 2px;
+        }
+
+        .nav-icon { font-size: 24px; cursor: pointer; transition: transform var(--transition-speed); position: relative; color: var(--luxury-gold); background: none; border: none; padding: 0; }
+        .nav-icon:hover { transform: scale(1.1); color: #e2c98a; }
+        .nav-menu-label { font-size: 14px; letter-spacing: 1px; cursor: pointer; font-family: 'Jost', sans-serif; color: var(--luxury-gold); background: none; border: none; }
+
+        /* Badges */
+        .badge-bubble {
+            position: absolute; top: -6px; right: -6px;
+            background: var(--luxury-gold); color: var(--primary-maroon);
+            width: 16px; height: 16px; border-radius: 50%;
+            font-size: 10px; font-family: 'Jost', sans-serif; font-weight: 700;
+            display: none; align-items: center; justify-content: center; pointer-events: none;
+        }
+        .badge-bubble.show { display: flex; }
+        .wishlist-bubble { background: #e74c3c; color: white; }
+
+        /* ── SLIDE-IN MENU ── */
+        .menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+        .menu-overlay.open { opacity: 1; pointer-events: all; }
+        .slide-menu { position: fixed; top: 0; left: -340px; width: 320px; height: 100%; background: var(--primary-maroon); z-index: 2001; transition: left 0.4s var(--easing); overflow-y: auto; display: flex; flex-direction: column; padding: 0 0 40px; }
+        .slide-menu.open { left: 0; }
+        .menu-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid rgba(200,169,107,0.2); }
+        .menu-logo .logo-main { font-size: 18px; }
+        .menu-close { font-size: 26px; color: var(--luxury-gold); cursor: pointer; background: none; border: none; transition: transform 0.3s; }
+        .menu-close:hover { transform: rotate(90deg); }
+        .menu-search { margin: 20px 28px 8px; display: flex; align-items: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(200,169,107,0.25); border-radius: 4px; padding: 10px 14px; gap: 10px; }
+        .menu-search input { background: transparent; border: none; outline: none; color: var(--warm-white); font-family: 'Jost',sans-serif; font-size: 14px; flex: 1; }
+        .menu-search input::placeholder { color: rgba(255,255,255,0.4); }
+        .menu-search i { color: var(--luxury-gold); font-size: 18px; }
+        .menu-nav { padding: 16px 0; flex: 1; }
+        .menu-nav a { display: block; padding: 14px 28px; color: rgba(255,255,255,0.85); font-size: 15px; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid rgba(200,169,107,0.08); transition: color 0.25s, padding-left 0.25s; }
+        .menu-nav a:hover { color: var(--luxury-gold); padding-left: 36px; }
+        .menu-section-title { padding: 20px 28px 8px; color: var(--luxury-gold); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-family: 'Jost', sans-serif; font-weight: 500; }
+
+        /* ── SEARCH OVERLAY ── */
+        .search-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 3000; display: flex; align-items: flex-start; justify-content: center; padding-top: 120px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .search-overlay.open { opacity: 1; pointer-events: all; }
+        .search-box { width: 90%; max-width: 600px; background: var(--warm-white); border-radius: 4px; overflow: hidden; transform: translateY(-20px); transition: transform 0.35s var(--easing); }
+        .search-overlay.open .search-box { transform: translateY(0); }
+        .search-inner { display: flex; align-items: center; padding: 18px 24px; gap: 12px; border-bottom: 1px solid var(--light-border); }
+        .search-inner input { flex: 1; border: none; outline: none; font-family: 'Jost',sans-serif; font-size: 18px; color: var(--text-dark); background: transparent; }
+        .search-inner i { font-size: 22px; color: var(--muted-gray); cursor: pointer; }
+        .search-close-btn { cursor: pointer; transition: transform 0.3s; }
+        .search-close-btn:hover { transform: rotate(90deg); color: var(--primary-maroon); }
+        .search-suggestions { padding: 16px 24px; }
+        .search-suggestions p { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted-gray); margin-bottom: 12px; }
+        .search-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .search-tag { padding: 6px 14px; border: 1px solid var(--light-border); border-radius: 20px; font-size: 13px; color: var(--text-dark); cursor: pointer; transition: all 0.25s; }
+        .search-tag:hover { background: var(--primary-maroon); color: var(--luxury-gold); border-color: var(--primary-maroon); }
+
+        /* ── AUTH MODAL ── */
+        .auth-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 3000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 16px; }
+        .auth-overlay.open { opacity: 1; pointer-events: all; }
+        .auth-modal { background: var(--warm-white); width: 100%; max-width: 440px; border-radius: 4px; overflow: hidden; transform: scale(0.95); transition: transform 0.35s var(--easing); }
+        .auth-overlay.open .auth-modal { transform: scale(1); }
+        .auth-header { background: var(--primary-maroon); padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; }
+        .auth-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--luxury-gold); letter-spacing: 1px; }
+        .auth-close { color: var(--luxury-gold); font-size: 24px; cursor: pointer; background: none; border: none; transition: transform 0.3s; }
+        .auth-close:hover { transform: rotate(90deg); }
+        .auth-tabs { display: flex; border-bottom: 1px solid var(--light-border); }
+        .auth-tab { flex: 1; padding: 16px; text-align: center; font-family: 'Jost',sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; color: var(--muted-gray); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.25s; }
+        .auth-tab.active { color: var(--primary-maroon); border-bottom-color: var(--luxury-gold); }
+        .auth-body { padding: 28px 32px; }
+        .auth-form { display: none; flex-direction: column; gap: 18px; }
+        .auth-form.active { display: flex; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted-gray); font-family: 'Jost',sans-serif; }
+        .form-group input { border: 1px solid var(--light-border); padding: 12px 16px; font-family: 'Jost',sans-serif; font-size: 15px; color: var(--text-dark); outline: none; border-radius: 2px; transition: border-color 0.25s; }
+        .form-group input:focus { border-color: var(--luxury-gold); }
+        .btn-auth { padding: 14px; background: var(--primary-maroon); color: var(--luxury-gold); font-family: 'Jost',sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.3s; }
+        .btn-auth:hover { background: #5a1529; }
+        .auth-divider { text-align: center; font-size: 13px; color: var(--muted-gray); position: relative; }
+        .auth-divider::before, .auth-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--light-border); }
+        .auth-divider::before { left: 0; } .auth-divider::after { right: 0; }
+        .auth-social { display: flex; gap: 12px; }
+        .btn-social { flex: 1; padding: 12px; border: 1px solid var(--light-border); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Jost',sans-serif; font-size: 14px; color: var(--text-dark); transition: background 0.25s; }
+        .btn-social:hover { background: var(--soft-beige); }
+        .btn-social i { font-size: 18px; }
+
+        /* ── CART DRAWER ── */
+        .cart-overlay-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+        .cart-overlay-bg.open { opacity: 1; pointer-events: all; }
+        .cart-drawer { position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: var(--warm-white); z-index: 2001; transition: right 0.4s var(--easing); display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0,0,0,0.12); }
+        .cart-drawer.open { right: 0; }
+        .cart-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 24px; border-bottom: 1px solid var(--light-border); }
+        .cart-drawer-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--primary-maroon); }
+        .cart-close-btn { font-size: 24px; cursor: pointer; color: var(--muted-gray); background: none; border: none; transition: transform 0.3s; }
+        .cart-close-btn:hover { transform: rotate(90deg); color: var(--primary-maroon); }
+        .cart-items-wrap { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; }
+        .cart-footer-wrap { padding: 20px 24px; border-top: 1px solid var(--light-border); }
+        .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 16px; font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--primary-maroon); }
+        .btn-checkout { width: 100%; padding: 16px; background: var(--primary-maroon); color: var(--luxury-gold); font-family: 'Jost',sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.3s; margin-bottom: 10px; }
+        .btn-checkout:hover { background: #5a1529; }
+        .btn-continue { width: 100%; padding: 12px; background: transparent; color: var(--text-dark); border: 1px solid var(--light-border); font-family: 'Jost',sans-serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: border-color 0.25s; }
+        .btn-continue:hover { border-color: var(--text-dark); }
+
+        /* ── HERO ── */
+        .hero { height: 90vh; min-height: 600px; background-color: var(--primary-maroon); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background-image: url('https://assets-persist.lovart.ai/img/9743c9c5b5ce47e8b839bddaac439dd6/8acd979b4f4a1363be900d27312c08459ffa6b89.png'); background-size: cover; background-position: center; opacity: 0.35; }
+        .hero-content { position: relative; z-index: 2; text-align: center; color: var(--warm-white); padding: 0 40px; max-width: 900px; }
+        .hero-subtitle { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--luxury-gold); margin-bottom: 24px; font-family: 'Jost',sans-serif; }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 600; line-height: 1.1; margin-bottom: 24px; color: var(--warm-white); }
+        .hero-title .infinity { color: var(--luxury-gold); font-style: italic; }
+        .hero-tagline { font-size: 15px; color: rgba(255,255,255,0.7); letter-spacing: 2px; margin-bottom: 48px; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary-gold { padding: 16px 40px; background: var(--luxury-gold); color: var(--primary-maroon); font-family: 'Jost',sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; border: 2px solid var(--luxury-gold); cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .btn-primary-gold:hover { background: transparent; color: var(--luxury-gold); }
+        .btn-outline-white { padding: 16px 40px; background: transparent; color: var(--warm-white); font-family: 'Jost',sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; }
+        .btn-outline-white:hover { border-color: var(--luxury-gold); color: var(--luxury-gold); }
+
+        /* ── SECTIONS ── */
+        .section { padding: 100px 60px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--primary-maroon); margin-bottom: 12px; letter-spacing: 2px; }
+        .section-subtitle { font-size: 13px; color: var(--muted-gray); letter-spacing: 2px; text-transform: uppercase; }
+
+        /* ── CATEGORIES ── */
+        .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .category-card { position: relative; height: 420px; background-color: var(--soft-beige); overflow: hidden; cursor: pointer; }
+        .category-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(61,15,30,0.75) 0%, transparent 55%); transition: opacity 0.4s; }
+        .cat-img { position: absolute; inset: 0; background: url('https://assets-persist.lovart.ai/img/9743c9c5b5ce47e8b839bddaac439dd6/8acd979b4f4a1363be900d27312c08459ffa6b89.png') center/cover; transition: transform 0.6s var(--easing); }
+        .category-card:hover .cat-img { transform: scale(1.07); }
+        .category-content { position: absolute; bottom: 36px; left: 0; width: 100%; text-align: center; z-index: 2; color: var(--warm-white); }
+        .category-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; margin-bottom: 8px; }
+        .category-link { font-family: 'Jost', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--luxury-gold); opacity: 0; transform: translateY(8px); transition: all 0.3s; display: block; }
+        .category-card:hover .category-link { opacity: 1; transform: translateY(0); }
+
+        /* ── FEATURED PRODUCTS ── */
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .prod-card { position: relative; cursor: pointer; }
+        .prod-img-wrap { aspect-ratio: 4/5; background: var(--soft-beige); position: relative; overflow: hidden; border-radius: 2px; margin-bottom: 14px; }
+        .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--easing); }
+        .prod-card:hover .prod-img-wrap img { transform: scale(1.06); }
+        .prod-badge { position: absolute; top: 10px; left: 10px; background: var(--luxury-gold); color: white; padding: 3px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border-radius: 2px; z-index: 2; }
+        .prod-wish-btn { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; background: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #ccc; opacity: 0; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 2; }
+        .prod-wish-btn:hover, .prod-wish-btn.wishlisted { color: #e74c3c; opacity: 1 !important; }
+        .prod-card:hover .prod-wish-btn { opacity: 1; }
+        .prod-quick-add { position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); padding: 10px 12px; display: flex; gap: 6px; opacity: 0; transform: translateY(4px); transition: all 0.3s; z-index: 2; }
+        .prod-card:hover .prod-quick-add { opacity: 1; transform: translateY(0); }
+        .prod-cart-btn { flex: 1; padding: 8px; background: var(--primary-maroon); color: white; border: none; font-family: 'Jost',sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+        .prod-cart-btn:hover { background: #5a1529; }
+        .prod-view-btn { padding: 8px 14px; background: transparent; color: var(--primary-maroon); border: 1px solid var(--primary-maroon); font-family: 'Jost',sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+        .prod-view-btn:hover { background: var(--primary-maroon); color: white; }
+        .prod-info { text-align: center; }
+        .prod-name { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; line-height: 1.3; }
+        .prod-desc-txt { font-size: 12px; color: var(--muted-gray); margin-bottom: 6px; }
+        .prod-price { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--primary-maroon); }
+        .prod-price .old { font-size: 14px; color: var(--muted-gray); text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+
+        /* ── PROMO BANNER ── */
+        .promo-banner { background: var(--primary-maroon); padding: 80px 60px; text-align: center; color: white; }
+        .promo-title { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; color: var(--luxury-gold); margin-bottom: 16px; font-style: italic; }
+        .promo-sub { color: rgba(255,255,255,0.7); font-size: 15px; letter-spacing: 2px; margin-bottom: 36px; }
+
+        /* ── REVIEWS ── */
+        .reviews-section { background: var(--soft-beige); overflow: hidden; }
+        .review-track { display: flex; gap: 24px; padding: 20px 0; width: max-content; animation: scroll-left 35s linear infinite; }
+        .review-track:hover { animation-play-state: paused; }
+        .review-card { width: 380px; background: white; padding: 36px; border-radius: 2px; flex-shrink: 0; }
+        .stars-gold { color: var(--luxury-gold); font-size: 18px; margin-bottom: 16px; }
+        .review-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: var(--text-dark); margin-bottom: 16px; line-height: 1.6; }
+        .reviewer-name { font-family: 'Jost',sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--muted-gray); }
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ── FEATURES ── */
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--light-border); }
+        .feature-item { padding: 50px 40px; text-align: center; border-right: 1px solid var(--light-border); }
+        .feature-item:last-child { border-right: none; }
+        .feature-icon { font-size: 36px; color: var(--luxury-gold); margin-bottom: 16px; }
+        .feature-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--primary-maroon); margin-bottom: 10px; }
+        .feature-desc { color: var(--muted-gray); font-size: 14px; line-height: 1.7; }
+
+        /* ── FOOTER ── */
+        .footer { background: var(--primary-maroon); color: white; padding: 80px 60px 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-logo .logo-main { font-size: 26px; }
+        .footer-desc { color: rgba(255,255,255,0.65); font-size: 14px; margin: 16px 0 28px; line-height: 1.8; max-width: 280px; }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(200,169,107,0.3); border-radius: 50%; color: var(--luxury-gold); transition: all 0.3s; }
+        .footer-social a:hover { background: var(--luxury-gold); color: var(--primary-maroon); }
+        .footer-col-title { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--luxury-gold); margin-bottom: 20px; font-weight: 600; letter-spacing: 1px; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: rgba(255,255,255,0.65); font-size: 14px; transition: color 0.25s; }
+        .footer-links a:hover { color: var(--luxury-gold); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: rgba(255,255,255,0.4); font-size: 12px; }
+
+        /* ── TOAST ── */
+        .toast-msg { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--primary-maroon); color: var(--luxury-gold); padding: 14px 28px; border-radius: 2px; font-size: 14px; font-family: 'Jost',sans-serif; font-weight: 500; letter-spacing: 0.5px; z-index: 9999; transition: transform 0.4s ease, opacity 0.4s ease; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 10px; opacity: 0; }
+        .toast-msg.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .navbar { padding: 0 32px; }
+            .section { padding: 70px 32px; }
+            .hero-title { font-size: 52px; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer { padding: 60px 32px 32px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .footer-grid > div:first-child { grid-column: 1 / -1; }
+            .features-grid { grid-template-columns: 1fr; }
+            .feature-item { border-right: none; border-bottom: 1px solid var(--light-border); }
+        }
+        @media (max-width: 767px) {
+            :root { --header-height: 64px; }
+            .navbar { padding: 0 16px; }
+            .nav-left, .nav-right { gap: 12px; flex: 1; }
+            .nav-center { flex: 0 0 auto; }
+            .nav-menu-label { display: none; }
+            .logo-main { font-size: 17px; }
+            .logo-sub { display: none; }
+            .hero { height: 75vh; min-height: 420px; }
+            .hero-content { padding: 0 20px; }
+            .hero-title { font-size: 36px; }
+            .hero-btns { flex-direction: column; align-items: center; gap: 12px; }
+            .section { padding: 50px 20px; }
+            .categories-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .promo-banner { padding: 60px 20px; }
+            .promo-title { font-size: 36px; }
+            .footer { padding: 50px 20px 30px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .cart-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-msg" id="globalToast"><i class="ri-check-line" id="toastIcon"></i><span id="toastText">Done!</span></div>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<nav class="slide-menu" id="slideMenu">
+    <div class="menu-header">
+        <div class="menu-logo">
+            <span class="logo-main"><span class="logo-infinity">∞</span> Infinity Love Forever</span>
+        </div>
+        <button class="menu-close" onclick="closeMenu()"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="menu-search">
+        <i class="ri-search-line"></i>
+        <input type="text" placeholder="Search jewellery..." onkeydown="if(event.key==='Enter'&&this.value.trim()){STORE.setLastSearch&&STORE.setLastSearch(this.value);window.location='Premium Luxury Jewellery Collection.html';}">
+    </div>
+    <div class="menu-nav">
+        <div class="menu-section-title">Collections</div>
+        <a href="Premium Luxury Jewellery Collection.html">Necklaces</a>
+        <a href="Premium Luxury Jewellery Collection.html">Earrings</a>
+        <a href="Premium Luxury Jewellery Collection.html">Rings</a>
+        <a href="Premium Luxury Jewellery Collection.html">Bracelets</a>
+        <div class="menu-section-title">Account</div>
+        <a href="#" onclick="closeMenu();setTimeout(openAuth,300)">Sign In / Register</a>
+        <a href="#" onclick="closeMenu();setTimeout(openCart,300)">My Bag</a>
+    </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <div class="search-inner">
+            <i class="ri-search-line"></i>
+            <input type="text" id="searchInput" placeholder="Search for jewellery..." onkeydown="handleSearch(event)">
+            <i class="ri-close-line search-close-btn" onclick="closeSearch()"></i>
+        </div>
+        <div class="search-suggestions">
+            <p>Popular Searches</p>
+            <div class="search-tags">
+                <span class="search-tag" onclick="doSearch('Kundan Necklace')">Kundan Necklace</span>
+                <span class="search-tag" onclick="doSearch('Pearl Earrings')">Pearl Earrings</span>
+                <span class="search-tag" onclick="doSearch('Gold Rings')">Gold Rings</span>
+                <span class="search-tag" onclick="doSearch('Bridal Set')">Bridal Set</span>
+                <span class="search-tag" onclick="doSearch('Diamond Pendant')">Diamond Pendant</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="authOverlay">
+    <div class="auth-modal" onclick="event.stopPropagation()">
+        <div class="auth-header">
+            <h3>∞ My Account</h3>
+            <button class="auth-close" onclick="closeAuth()"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="signin" onclick="switchAuthTab(this)">Sign In</div>
+            <div class="auth-tab" data-tab="register" onclick="switchAuthTab(this)">Register</div>
+        </div>
+        <div class="auth-body">
+            <div class="auth-form active" id="signinForm">
+                <div class="form-group"><label>Email</label><input type="email" id="siEmail" placeholder="your@email.com"></div>
+                <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+                <button class="btn-auth" onclick="handleAuth('signin')">Sign In</button>
+                <div class="auth-divider">or</div>
+                <div class="auth-social">
+                    <button class="btn-social"><i class="ri-google-fill" style="color:#EA4335"></i> Google</button>
+                    <button class="btn-social"><i class="ri-facebook-fill" style="color:#1877F2"></i> Facebook</button>
+                </div>
+            </div>
+            <div class="auth-form" id="registerForm">
+                <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="Your name"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+                <div class="form-group"><label>Password</label><input type="password" placeholder="Create password"></div>
+                <button class="btn-auth" onclick="handleAuth('register')">Create Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay-bg" id="cartOverlayBg" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+        <h3>Shopping Bag (<span id="cartCount">0</span>)</h3>
+        <button class="cart-close-btn" onclick="closeCart()"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="cart-items-wrap" id="cartItemsWrap"></div>
+    <div class="cart-footer-wrap" id="cartFooterWrap" style="display:none">
+        <div class="cart-total-row"><span>Total</span><span id="cartTotalPrice">₹0</span></div>
+        <button class="btn-checkout" onclick="doCheckout()">Proceed to Checkout</button>
+        <button class="btn-continue" onclick="closeCart();window.location='Premium Luxury Jewellery Collection.html'">Continue Shopping</button>
+    </div>
+</div>
+
+<!-- SHIPPING BAR -->
+<div class="shipping-bar">✦ Free Shipping on Orders Over ₹2,000 ✦ &nbsp;|&nbsp; ✦ Hallmarked & Certified Gold ✦</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-left">
+        <button class="nav-icon" onclick="openMenu()" title="Menu"><i class="ri-menu-line"></i></button>
+        <button class="nav-menu-label" onclick="window.location='Premium Luxury Jewellery Collection.html'">Collections</button>
+    </div>
+    <div class="nav-center">
+        <a class="logo-wrap" href="index.html">
+            <span class="logo-main"><span class="logo-infinity">∞</span> Infinity Love Forever</span>
+            <span class="logo-sub">Fine Jewellery</span>
+        </a>
+    </div>
+    <div class="nav-right">
+        <button class="nav-icon" onclick="openSearch()" title="Search"><i class="ri-search-line"></i></button>
+        <button class="nav-icon" onclick="openAuth()" id="profileNavBtn" title="Account"><i class="ri-user-line" id="profileNavIcon"></i></button>
+        <button class="nav-icon" onclick="openWishlistDrawer()" title="Wishlist" style="position:relative">
+            <i class="ri-heart-line" id="navHeartIcon"></i>
+            <span class="badge-bubble wishlist-bubble" id="wishlistBadge">0</span>
+        </button>
+        <button class="nav-icon" onclick="openCart()" title="Cart" style="position:relative">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-bubble" id="cartBadge">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <p class="hero-subtitle">Fine Jewellery · Heritage Craftsmanship</p>
+        <h1 class="hero-title"><span class="infinity">∞</span> Infinity Love Forever</h1>
+        <p class="hero-tagline">Where Heritage Meets Heart — Crafted for the Modern Woman</p>
+        <div class="hero-btns">
+            <button class="btn-primary-gold" onclick="window.location='Premium Luxury Jewellery Collection.html'">Explore Collection</button>
+            <button class="btn-outline-white" onclick="window.location='Premium Luxury Jewellery Collection.html'">Shop Necklaces</button>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<div class="section" style="padding-top:80px;padding-bottom:80px;">
+    <div class="features-grid">
+        <div class="feature-item"><div class="feature-icon"><i class="ri-vip-diamond-line"></i></div><h4 class="feature-title">Hallmarked Gold</h4><p class="feature-desc">Every piece certified and hallmarked for purity, ensuring you receive only the finest quality.</p></div>
+        <div class="feature-item"><div class="feature-icon"><i class="ri-truck-line"></i></div><h4 class="feature-title">Free Shipping</h4><p class="feature-desc">Complimentary delivery on all orders above ₹2,000, elegantly packaged in our signature boxes.</p></div>
+        <div class="feature-item"><div class="feature-icon"><i class="ri-refresh-line"></i></div><h4 class="feature-title">Easy Returns</h4><p class="feature-desc">Hassle-free 15-day return policy because your satisfaction is our priority.</p></div>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" style="background:var(--soft-beige);padding-top:80px;">
+    <div class="section-header">
+        <h2 class="section-title">Shop by Collection</h2>
+        <p class="section-subtitle">Timeless elegance for every occasion</p>
+    </div>
+    <div class="categories-grid">
+        <div class="category-card" onclick="window.location='Premium Luxury Jewellery Collection.html'"><div class="cat-img"></div><div class="category-content"><h3 class="category-title">Necklaces</h3><span class="category-link">Explore →</span></div></div>
+        <div class="category-card" onclick="window.location='Premium Luxury Jewellery Collection.html'"><div class="cat-img"></div><div class="category-content"><h3 class="category-title">Earrings</h3><span class="category-link">Explore →</span></div></div>
+        <div class="category-card" onclick="window.location='Premium Luxury Jewellery Collection.html'"><div class="cat-img"></div><div class="category-content"><h3 class="category-title">Rings & Bracelets</h3><span class="category-link">Explore →</span></div></div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Featured Pieces</h2>
+        <p class="section-subtitle">Handpicked by our curators</p>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div style="text-align:center;margin-top:48px;">
+        <button class="btn-primary-gold" onclick="window.location='Premium Luxury Jewellery Collection.html'" style="font-size:13px;">View Full Collection</button>
+    </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+    <h2 class="promo-title">The Adimola Collection</h2>
+    <p class="promo-sub">Mughal grandeur meets contemporary grace — now available</p>
+    <button class="btn-primary-gold" id="discoverAdimolaBtn">Discover the Piece</button>
+</div>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" style="padding:80px 0;">
+    <div class="section-header" style="padding:0 60px;">
+        <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+    <div style="overflow:hidden;">
+        <div class="review-track">
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"The Kundan necklace I ordered was absolutely breathtaking. The craftsmanship is impeccable."</p><p class="reviewer-name">— Priya S., Mumbai</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"Wore it to my sister's wedding — received compliments all evening. Worth every rupee."</p><p class="reviewer-name">— Ananya K., Delhi</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"The packaging alone felt luxurious. The earrings are even more beautiful in person."</p><p class="reviewer-name">— Meera R., Bangalore</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"Gifted a pearl set to my mother — she was moved to tears. Timeless beauty."</p><p class="reviewer-name">— Riya T., Chennai</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"Fast delivery, stunning quality. My go-to for Indian occasion jewellery now."</p><p class="reviewer-name">— Divya M., Pune</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"The Kundan necklace I ordered was absolutely breathtaking. The craftsmanship is impeccable."</p><p class="reviewer-name">— Priya S., Mumbai</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"Wore it to my sister's wedding — received compliments all evening. Worth every rupee."</p><p class="reviewer-name">— Ananya K., Delhi</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"The packaging alone felt luxurious. The earrings are even more beautiful in person."</p><p class="reviewer-name">— Meera R., Bangalore</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"Gifted a pearl set to my mother — she was moved to tears. Timeless beauty."</p><p class="reviewer-name">— Riya T., Chennai</p></div>
+            <div class="review-card"><div class="stars-gold">★★★★★</div><p class="review-text">"Fast delivery, stunning quality. My go-to for Indian occasion jewellery now."</p><p class="reviewer-name">— Divya M., Pune</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <div class="footer-logo"><span class="logo-main"><span class="logo-infinity">∞</span> Infinity Love Forever</span></div>
+            <p class="footer-desc">Crafting timeless elegance for the modern woman. Curated luxury Indian jewellery — where heritage meets heart.</p>
+            <div class="footer-social">
+                <a href="#"><i class="ri-facebook-fill"></i></a>
+                <a href="#"><i class="ri-instagram-line"></i></a>
+                <a href="#"><i class="ri-twitter-x-line"></i></a>
+                <a href="#"><i class="ri-pinterest-fill"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Collections</h4>
+            <ul class="footer-links">
+                <li><a href="Premium Luxury Jewellery Collection.html">Necklaces</a></li>
+                <li><a href="Premium Luxury Jewellery Collection.html">Earrings</a></li>
+                <li><a href="Premium Luxury Jewellery Collection.html">Rings</a></li>
+                <li><a href="Premium Luxury Jewellery Collection.html">Bracelets</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Help</h4>
+            <ul class="footer-links">
+                <li><a href="#">Shipping Policy</a></li>
+                <li><a href="#">Return & Refund</a></li>
+                <li><a href="#">Track Order</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Contact</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="ri-mail-line" style="margin-right:6px;color:var(--luxury-gold)"></i>hello@infinitylovefr.com</a></li>
+                <li><a href="#"><i class="ri-phone-line" style="margin-right:6px;color:var(--luxury-gold)"></i>+91 98765 43210</a></li>
+                <li><a href="#"><i class="ri-map-pin-line" style="margin-right:6px;color:var(--luxury-gold)"></i>Mumbai, MH 400001</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2025 ∞ Infinity Love Forever. All rights reserved.</span>
+        <span>Made with <span style="color:var(--luxury-gold)">♥</span> in India</span>
+    </div>
+</footer>
+
+<!-- WISHLIST DRAWER -->
+<div id="wishlistOverlayIdx" onclick="closeWishlistDrawer()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2500;"></div>
+<div id="wishlistDrawerIdx" style="position:fixed;top:0;right:-420px;width:min(400px,100vw);height:100%;background:var(--warm-white);z-index:2501;display:flex;flex-direction:column;transition:right 0.4s var(--easing);box-shadow:-8px 0 32px rgba(0,0,0,0.12);">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--light-border);">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--primary-maroon);">Wishlist (<span id="wlDrawerCount">0</span>)</span>
+        <button onclick="closeWishlistDrawer()" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted-gray);"><i class="ri-close-line"></i></button>
+    </div>
+    <div id="wishlistDrawerItems" style="flex:1;overflow-y:auto;padding:20px 24px;"></div>
+    <div style="padding:20px 24px;border-top:1px solid var(--light-border);">
+        <button onclick="closeWishlistDrawer();window.location='Premium Luxury Jewellery Collection.html'" style="width:100%;padding:14px;background:var(--primary-maroon);color:var(--luxury-gold);font-family:'Jost',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;">Continue Shopping</button>
+    </div>
+</div>
+
+<script src="shared-store.js"></script>
+<script>
+    /* ─── FEATURED PRODUCTS ─── */
+    const FEATURED = [
+        { id: 'adimola', badge: 'Bestseller', name: 'Adimola Cluster Pearl & Kundan Necklace', desc: '22KT Gold Plated · Pearl & Kundan', price: 12999, old: 18500 },
+        { id: 6, badge: 'New', name: 'Peacock Emerald Drop Earrings', desc: '22K Gold Plated · Emerald & Pearl', price: 14500, old: 0 },
+        { id: 12, badge: 'Sale', name: 'Heritage Polki Diamond Choker', desc: 'Antique Finish · Polki Diamond', price: 22000, old: 28000 },
+        { id: 22, badge: '', name: 'Celestial Ruby Chandelier Earrings', desc: '22K Gold Plated · Ruby & Crystal', price: 8900, old: 0 },
+    ];
+
+    function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function renderFeatured() {
+        const grid = document.getElementById('featuredGrid');
+        grid.innerHTML = FEATURED.map(p => {
+            const wishlisted = STORE.isWishlisted(p.id);
+            return `<div class="prod-card" data-product-id="${escHtml(p.id)}">
+                <div class="prod-img-wrap">
+                    <img src="https://assets-persist.lovart.ai/img/9743c9c5b5ce47e8b839bddaac439dd6/8acd979b4f4a1363be900d27312c08459ffa6b89.png" alt="${escHtml(p.name)}" loading="lazy">
+                    ${p.badge ? `<span class="prod-badge">${escHtml(p.badge)}</span>` : ''}
+                    <button type="button" class="prod-wish-btn ${wishlisted ? 'wishlisted' : ''}" data-action="wishlist" title="Wishlist">
+                        <i class="ri-heart-${wishlisted ? 'fill' : 'line'}"></i>
+                    </button>
+                    <div class="prod-quick-add">
+                        <button type="button" class="prod-cart-btn" data-action="add-cart">Add to Bag</button>
+                        <button type="button" class="prod-view-btn" data-action="view">View</button>
+                    </div>
+                </div>
+                <div class="prod-info">
+                    <p class="prod-name">${escHtml(p.name)}</p>
+                    <p class="prod-desc-txt">${escHtml(p.desc)}</p>
+                    <p class="prod-price">₹${p.price.toLocaleString('en-IN')}${p.old ? `<span class="old">₹${p.old.toLocaleString('en-IN')}</span>` : ''}</p>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function getFeaturedProduct(id) {
+        return FEATURED.find(p => String(p.id) === String(id));
+    }
+
+    function goToProduct(id, name, price, old, desc) {
+        localStorage.setItem('ilf_viewed_product', JSON.stringify({ id: String(id), title: name, price, old, desc }));
+        window.location = STORE.getProductPageUrl(id);
+    }
+
+    document.getElementById('featuredGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        e.stopPropagation();
+        const card = btn.closest('.prod-card');
+        if (!card) return;
+        const p = getFeaturedProduct(card.dataset.productId);
+        if (!p) return;
+        if (btn.dataset.action === 'wishlist') {
+            toggleWish(p.id, btn, p.name);
+        } else if (btn.dataset.action === 'add-cart') {
+            addItem(p.id, p.name, p.price);
+        } else if (btn.dataset.action === 'view') {
+            goToProduct(p.id, p.name, p.price, p.old, p.desc);
+        }
+    });
+
+    document.getElementById('discoverAdimolaBtn').addEventListener('click', () => {
+        goToProduct('adimola', 'Adimola Cluster Pearl & Kundan Necklace', 12999, 18500, '22KT Gold Plated · Pearl & Kundan');
+    });
+
+    renderFeatured();
+
+    /* ─── NAVBAR SCROLL ─── */
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+    });
+
+    /* ─── MENU ─── */
+    function openMenu()  { document.getElementById('slideMenu').classList.add('open'); document.getElementById('menuOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMenu() { document.getElementById('slideMenu').classList.remove('open'); document.getElementById('menuOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+    /* ─── SEARCH ─── */
+    function openSearch()  { document.getElementById('searchOverlay').classList.add('open'); setTimeout(() => document.getElementById('searchInput').focus(), 100); document.body.style.overflow = 'hidden'; }
+    function closeSearch() { document.getElementById('searchOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+    function handleSearch(e) { if (e.key === 'Enter') { const q = document.getElementById('searchInput').value.trim(); if (q) doSearch(q); } if (e.key === 'Escape') closeSearch(); }
+    function doSearch(term) {
+        closeSearch();
+        try { localStorage.setItem('ilf_last_search', term); } catch (e) {}
+        window.location = 'Premium Luxury Jewellery Collection.html';
+    }
+
+    /* ─── AUTH ─── */
+    function openAuth() {
+        resetAuthModal();
+        const p = STORE.getProfile();
+        if (p) {
+            // Already signed in — show profile info in modal
+            document.getElementById('signinForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'none';
+            document.querySelector('.auth-tabs').style.display = 'none';
+            document.querySelector('.auth-body').innerHTML = `
+                <div style="text-align:center;padding:20px 0;">
+                    <i class="ri-user-fill" style="font-size:52px;color:var(--luxury-gold);display:block;margin-bottom:12px;"></i>
+                    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--primary-maroon);margin-bottom:4px;">${p.name}</div>
+                    <div style="font-size:13px;color:var(--muted-gray);margin-bottom:24px;">${p.email}</div>
+                    <a href="Premium Luxury Jewellery Collection.html" style="display:block;padding:12px;border:1px solid var(--light-border);text-align:center;color:var(--text-dark);font-size:13px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Shop Collection</a>
+                    <button onclick="STORE.logout();closeAuth();updateNavBadges();renderFeatured();showGlobalToast('Signed out successfully','ri-user-line');" style="width:100%;padding:12px;background:var(--primary-maroon);color:var(--luxury-gold);border:none;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;">Sign Out</button>
+                </div>`;
+        }
+        document.getElementById('authOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function resetAuthModal() {
+        const body = document.querySelector('.auth-body');
+        if (!body || document.getElementById('signinForm')) return;
+        body.innerHTML = `
+            <div class="auth-form active" id="signinForm">
+                <div class="form-group"><label>Email</label><input type="email" id="siEmail" placeholder="your@email.com"></div>
+                <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+                <button class="btn-auth" onclick="handleAuth('signin')">Sign In</button>
+                <div class="auth-divider">or</div>
+                <div class="auth-social">
+                    <button class="btn-social"><i class="ri-google-fill" style="color:#EA4335"></i> Google</button>
+                    <button class="btn-social"><i class="ri-facebook-fill" style="color:#1877F2"></i> Facebook</button>
+                </div>
+            </div>
+            <div class="auth-form" id="registerForm">
+                <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="Your name"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+                <div class="form-group"><label>Password</label><input type="password" placeholder="Create password"></div>
+                <button class="btn-auth" onclick="handleAuth('register')">Create Account</button>
+            </div>`;
+        document.querySelector('.auth-tabs').style.display = 'flex';
+        document.querySelectorAll('.auth-tab').forEach(t => {
+            t.classList.toggle('active', t.dataset.tab === 'signin');
+            t.onclick = function() { switchAuthTab(this); };
+        });
+    }
+
+    function closeAuth() {
+        document.getElementById('authOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+        resetAuthModal();
+    }
+    function switchAuthTab(tab) {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('signinForm').classList.toggle('active', tab.dataset.tab === 'signin');
+        document.getElementById('registerForm').classList.toggle('active', tab.dataset.tab === 'register');
+    }
+    function handleAuth(type) {
+        let email, name;
+        if (type === 'signin') {
+            email = document.getElementById('siEmail') ? document.getElementById('siEmail').value.trim() : '';
+            name  = email ? email.split('@')[0] : 'Guest';
+        } else {
+            name  = document.getElementById('regName')  ? document.getElementById('regName').value.trim()  : '';
+            email = document.getElementById('regEmail') ? document.getElementById('regEmail').value.trim() : '';
+            if (!name) name = email ? email.split('@')[0] : 'Guest';
+        }
+        if (email) STORE.saveProfile({ name, email });
+        closeAuth();
+        updateNavBadges();
+        renderFeatured();
+        showGlobalToast(type === 'signin' ? `Welcome back, ${name}!` : `Welcome to ∞ Infinity Love Forever, ${name}!`, 'ri-user-fill');
+    }
+    document.getElementById('authOverlay').addEventListener('click', e => { if (e.target === document.getElementById('authOverlay')) closeAuth(); });
+
+    /* ─── CART ─── */
+    function openCart() {
+        STORE.renderCartDrawer();
+        document.getElementById('cartDrawer').classList.add('open');
+        document.getElementById('cartOverlayBg').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+        document.getElementById('cartDrawer').classList.remove('open');
+        document.getElementById('cartOverlayBg').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function addItem(id, name, price) {
+        STORE.addToCart({ id: String(id), name, price, qty: 1 });
+        updateNavBadges();
+        showGlobalToast(`"${name}" added to bag!`, 'ri-shopping-bag-check-line');
+    }
+    function doCheckout() {
+        STORE.clearCart();
+        updateNavBadges();
+        STORE.renderCartDrawer();
+        showGlobalToast('Thank you! Your order has been placed. 🎉', 'ri-checkbox-circle-line');
+        closeCart();
+    }
+
+    /* ─── WISHLIST ─── */
+    function toggleWish(id, btn, name) {
+        const added = STORE.toggleWishlist(String(id));
+        btn.classList.toggle('wishlisted', added);
+        btn.querySelector('i').className = added ? 'ri-heart-fill' : 'ri-heart-line';
+        showGlobalToast(added ? `"${name}" added to wishlist ♥` : `Removed from wishlist`, added ? 'ri-heart-fill' : 'ri-heart-line');
+        updateNavBadges();
+        renderFeatured();
+    }
+
+    function openWishlistDrawer() {
+        const wl    = STORE.getWishlist();
+        const el    = document.getElementById('wishlistDrawerItems');
+        const count = document.getElementById('wlDrawerCount');
+        count.textContent = wl.length;
+        if (wl.length === 0) {
+            el.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;color:var(--muted-gray);padding:40px 0;">
+                <i class="ri-heart-line" style="font-size:52px;opacity:0.25;"></i>
+                <p style="font-size:15px;">Your wishlist is empty</p>
+            </div>`;
+        } else {
+            const items = FEATURED.filter(p => wl.includes(String(p.id)));
+            el.innerHTML = items.length ? items.map(p => `
+                <div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--light-border);align-items:flex-start;">
+                    <div style="width:64px;height:80px;background:var(--soft-beige);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--luxury-gold);font-size:24px;border-radius:2px;"><i class="ri-vip-diamond-line"></i></div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--primary-maroon);margin-bottom:3px;">${p.name}</div>
+                        <div style="font-size:12px;color:var(--muted-gray);margin-bottom:8px;">₹${p.price.toLocaleString('en-IN')}</div>
+                        <button onclick="addItem('${p.id}','${p.name}',${p.price});STORE.toggleWishlist('${p.id}');openWishlistDrawer();updateNavBadges();" style="padding:6px 14px;background:var(--primary-maroon);color:white;border:none;font-size:11px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;font-family:'Jost',sans-serif;border-radius:2px;">Move to Cart</button>
+                    </div>
+                    <button onclick="STORE.toggleWishlist('${p.id}');openWishlistDrawer();updateNavBadges();renderFeatured();" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted-gray);padding:0;">×</button>
+                </div>`).join('')
+            : `<p style="color:var(--muted-gray);padding:20px 0;">Items from other pages are saved — visit collection to see all.</p>`;
+        }
+        document.getElementById('wishlistOverlayIdx').style.display = 'block';
+        document.getElementById('wishlistDrawerIdx').style.right = '0';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeWishlistDrawer() {
+        document.getElementById('wishlistOverlayIdx').style.display = 'none';
+        document.getElementById('wishlistDrawerIdx').style.right = '-420px';
+        document.body.style.overflow = '';
+    }
+
+    /* ─── BADGE SYNC ─── */
+    function updateNavBadges() {
+        const cc = STORE.getCartCount();
+        const wc = STORE.getWishlistCount();
+        const p  = STORE.getProfile();
+        const cb = document.getElementById('cartBadge');
+        const wb = document.getElementById('wishlistBadge');
+        cb.textContent = cc; cb.classList.toggle('show', cc > 0);
+        wb.textContent = wc; wb.classList.toggle('show', wc > 0);
+        document.getElementById('navHeartIcon').className = wc > 0 ? 'ri-heart-fill' : 'ri-heart-line';
+        document.getElementById('profileNavIcon').className = p ? 'ri-user-fill' : 'ri-user-line';
+        if (p) document.getElementById('profileNavBtn').title = `Account (${p.name})`;
+    }
+    updateNavBadges();
+    window.updateNavBadges = updateNavBadges;
+
+    /* ─── TOAST ─── */
+    function showGlobalToast(msg, icon = 'ri-check-line') {
+        const t = document.getElementById('globalToast');
+        document.getElementById('toastText').textContent = msg;
+        document.getElementById('toastIcon').className = icon;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    /* ─── ESC KEY ─── */
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeSearch(); closeAuth(); closeMenu(); closeCart(); closeWishlistDrawer(); }
+    });
+
+    /* ─── WIRE UP CART CONTAINER ─── */
+    STORE.setCartContainer('cartItemsWrap', 'cartFooterWrap', 'cartTotalPrice', 'cartCount');
+
+    /* ─── CROSS-TAB SYNC ─── */
+    window.addEventListener('storage', () => { updateNavBadges(); STORE.renderCartDrawer(); });
+</script>
+</body>
+</html>
